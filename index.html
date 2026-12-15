@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comida de Departamento 2027 — Guía de Opciones</title>
+  <title>Comida Corporate Multibrand (Orange) 2027 — Guía Madrid</title>
   <style>
     /* ==========================================================================
        VARIABLES Y ESTILOS BASE (Estética corporativa oscura + acento Orange)
        ========================================================================== */
     :root {
-      --bg-body: #0f1117;
-      --bg-surface: #181c26;
-      --bg-surface-hover: #1f2431;
-      --bg-elevated: #222836;
+      --bg-body: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-hover: #253349;
+      --bg-elevated: #28354b;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
       --accent: #ff7900;
       --accent-hover: #e56d00;
       --accent-soft: rgba(255, 121, 0, 0.14);
-      --blue: #3b82f6;
+      --blue: #38bdf8;
       --green: #10b981;
-      --red: #ef4444;
+      --rose: #f43f5e;
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -76,7 +76,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(15, 17, 23, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
@@ -95,7 +95,7 @@
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
       letter-spacing: -0.01em;
     }
 
@@ -162,7 +162,7 @@
     }
 
     .btn-secondary:hover {
-      background: #2b3244;
+      background: #334155;
       border-color: rgba(255, 255, 255, 0.28);
     }
 
@@ -170,9 +170,9 @@
        HERO / CABECERA
        ========================================================================== */
     .hero {
-      padding: 64px 0 44px;
-      background: radial-gradient(circle at top right, rgba(255, 121, 0, 0.12), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.08), transparent 45%);
+      padding: 60px 0 44px;
+      background: radial-gradient(circle at top right, rgba(255, 121, 0, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.08), transparent 45%);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -193,17 +193,24 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
       font-weight: 800;
       letter-spacing: -0.025em;
       line-height: 1.15;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero-date {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
     .hero-subtitle {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--text-secondary);
-      max-width: 720px;
+      max-width: 760px;
       margin-bottom: 28px;
     }
 
@@ -237,15 +244,15 @@
        SECCIONES GENERALES
        ========================================================================== */
     section {
-      padding: 56px 0;
+      padding: 54px 0;
     }
 
     .section-header {
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .section-title {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
@@ -257,7 +264,7 @@
     }
 
     /* ==========================================================================
-       SECCIÓN MAPA INTERACTIVO (SVG INLINE)
+       SECCIÓN 1: MAPA INTERACTIVO (SVG INLINE EJE NORTE MADRID)
        ========================================================================== */
     .map-controls {
       display: flex;
@@ -320,8 +327,8 @@
       height: auto;
       display: block;
       border-radius: var(--radius-md);
-      background: #12151e;
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #0b1120;
+      border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .svg-route {
@@ -330,7 +337,7 @@
 
     .svg-node {
       cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.25s ease;
+      transition: opacity 0.25s ease;
     }
 
     .map-panel {
@@ -362,7 +369,7 @@
     .panel-title {
       font-size: 1.25rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .panel-meta {
@@ -372,7 +379,7 @@
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text-secondary);
     }
 
@@ -381,7 +388,7 @@
     }
 
     /* ==========================================================================
-       EXPLORADOR DE OPCIONES Y COMPARATIVA
+       SECCIÓN 2: EXPLORADOR DE OPCIONES Y COMPARATIVA
        ========================================================================== */
     .explorer-toolbar {
       display: flex;
@@ -499,13 +506,20 @@
     }
 
     .rest-name {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rest-style {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
       margin-bottom: 6px;
     }
 
     .rest-address {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--text-secondary);
       margin-bottom: 12px;
     }
@@ -530,29 +544,24 @@
       padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
       flex: 1;
     }
 
     .block-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .menu-item {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(15, 23, 42, 0.45);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 12px;
-      margin-bottom: 8px;
-    }
-
-    .menu-item:last-child {
-      margin-bottom: 0;
     }
 
     .menu-title-row {
@@ -570,7 +579,7 @@
     }
 
     .menu-price {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--accent);
       white-space: nowrap;
@@ -580,6 +589,22 @@
       font-size: 0.82rem;
       color: var(--text-secondary);
       line-height: 1.45;
+    }
+
+    .logistics-box {
+      background: rgba(56, 189, 248, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .logistics-box strong {
+      color: var(--text-primary);
     }
 
     .list-pros, .list-cons {
@@ -605,7 +630,7 @@
 
     .rest-card-footer {
       padding: 16px 22px;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(15, 23, 42, 0.4);
       border-top: 1px solid var(--border-subtle);
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -624,7 +649,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
+      min-width: 780px;
       text-align: left;
     }
 
@@ -632,11 +657,11 @@
       padding: 16px 18px;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
 
     thead th {
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(15, 23, 42, 0.45);
       font-weight: 700;
       color: var(--text-primary);
       font-size: 0.92rem;
@@ -646,7 +671,7 @@
       font-weight: 600;
       color: var(--text-primary);
       background: rgba(255, 255, 255, 0.015);
-      width: 180px;
+      width: 185px;
     }
 
     tbody td {
@@ -666,20 +691,24 @@
        ========================================================================== */
     footer {
       border-top: 1px solid var(--border-subtle);
-      background: #0b0d12;
+      background: #090e1a;
       padding: 36px 0;
       text-align: center;
     }
 
     .footer-note {
-      max-width: 680px;
-      margin: 0 auto 12px;
+      max-width: 700px;
+      margin: 0 auto 14px;
       font-size: 0.9rem;
       color: var(--text-secondary);
     }
 
     .footer-note strong {
       color: var(--text-primary);
+    }
+
+    .footer-actions {
+      margin-bottom: 16px;
     }
 
     .footer-sub {
@@ -693,7 +722,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -725,7 +754,7 @@
       height: 32px;
       border-radius: 8px;
       color: var(--text-secondary);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -737,15 +766,15 @@
     }
 
     .modal-title {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
       margin-bottom: 10px;
     }
 
     .modal-text {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .modal-checklist {
@@ -753,7 +782,7 @@
       border: 1px solid rgba(255, 121, 0, 0.25);
       border-radius: var(--radius-md);
       padding: 14px 16px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       font-size: 0.85rem;
       color: var(--text-primary);
     }
@@ -766,6 +795,12 @@
 
     .modal-checklist li {
       margin-bottom: 4px;
+    }
+
+    .modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     /* ==========================================================================
@@ -793,6 +828,9 @@
       section {
         padding: 40px 0;
       }
+      .modal-btns {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -803,11 +841,11 @@
     <div class="container navbar-inner">
       <a href="#" class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>Comida de Departamento 2027</span>
+        <span>Corporate Multibrand · Orange</span>
       </a>
 
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#mapa">Mapa</a>
+        <a href="#mapa">Mapa y Accesos</a>
         <a href="#opciones" id="nav-opciones">Opciones</a>
         <a href="#opciones" id="nav-comparativa">Comparativa</a>
       </nav>
@@ -822,124 +860,146 @@
   <section class="hero">
     <div class="container">
       <div class="hero-eyebrow">Guía de consulta previa a la votación</div>
-      <h1>Comida de Departamento — Viernes 22 de enero de 2027</h1>
+      <h1>Comida de Departamento · Corporate Multibrand (Orange)</h1>
+      <div class="hero-date">Viernes 22 de enero de 2027</div>
       <p class="hero-subtitle">
-        Consulta la ubicación respecto a La Finca, los menús propuestos, precios y puntos fuertes de los tres restaurantes finalistas en Pozuelo de Alarcón antes de emitir tu voto en Microsoft Forms.
+        Compara los tres restaurantes finalistas seleccionados en Madrid ciudad (eje Chamartín / Plaza de Castilla / Castellana Norte), sus conexiones de Metro, facilidades de aparcamiento y propuestas de menú antes de votar en Microsoft Forms.
       </p>
 
       <div class="hero-pills">
-        <div class="pill"><span class="pill-dot"></span> Salida: Sede Orange · La Finca</div>
-        <div class="pill"><span class="pill-dot"></span> Tope: 55 €/persona IVA incl.</div>
-        <div class="pill"><span class="pill-dot"></span> 3 restaurantes finalistas en Pozuelo</div>
+        <div class="pill"><span class="pill-dot"></span> Tope: 55 € / persona</div>
+        <div class="pill"><span class="pill-dot"></span> Zona: Chamartín / Plaza de Castilla</div>
+        <div class="pill"><span class="pill-dot"></span> Metro + Parking</div>
       </div>
     </div>
   </section>
 
-  <!-- 3. SECCIÓN MAPA INTERACTIVO (SVG INLINE) -->
+  <!-- 3. SECCIÓN 1: MAPA INTERACTIVO SVG DEL EJE NORTE DE MADRID -->
   <section id="mapa">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Mapa de Situación y Rutas desde La Finca</h2>
+        <h2 class="section-title">Mapa Esquemático: Eje Castellana Norte / Chamartín</h2>
         <p class="section-desc">
-          Selecciona un restaurante para destacar su ruta aproximada desde la sede de Orange (Paseo del Club Deportivo, 1) y abrir la ubicación en Google Maps.
+          Selecciona un restaurante para resaltar sus estaciones de Metro cercanas, accesos desde M-30 Norte / Sede Orange (La Finca vía L10) y opciones de aparcamiento.
         </p>
       </div>
 
-      <div class="map-controls" role="group" aria-label="Seleccionar ruta en el mapa">
+      <div class="map-controls" role="group" aria-label="Seleccionar restaurante en el mapa">
         <button type="button" class="route-btn active" data-route="all">
           <span class="route-swatch" style="background: var(--accent);"></span>
-          Ver todas las rutas
+          Ver los 3 restaurantes
         </button>
-        <button type="button" class="route-btn" data-route="espanola">
+        <button type="button" class="route-btn" data-route="mistela">
           <span class="route-swatch" style="background: var(--blue);"></span>
-          1. Restaurante La Española
+          1. Bar Mistela Chamartín
         </button>
-        <button type="button" class="route-btn" data-route="elia">
+        <button type="button" class="route-btn" data-route="molino">
           <span class="route-swatch" style="background: var(--green);"></span>
-          2. La Taberna de Elia
+          2. Asador El Molino
         </button>
-        <button type="button" class="route-btn" data-route="molinero">
-          <span class="route-swatch" style="background: var(--red);"></span>
-          3. Asador Molinero
+        <button type="button" class="route-btn" data-route="pueblogrill">
+          <span class="route-swatch" style="background: var(--rose);"></span>
+          3. Pueblo Grill Asador
         </button>
       </div>
 
       <div class="map-grid">
-        <!-- Plano SVG esquemático de Pozuelo de Alarcón -->
+        <!-- Plano SVG esquemático del Eje Norte de Madrid -->
         <div class="map-card">
-          <svg class="map-svg" viewBox="0 0 640 400" role="img" aria-label="Plano esquemático de Pozuelo de Alarcón con la sede de Orange y los tres restaurantes">
-            <!-- Cuadrícula sutil de fondo -->
+          <svg class="map-svg" viewBox="0 0 660 430" role="img" aria-label="Mapa esquemático del eje Castellana Norte, Plaza de Castilla, Bernabéu y Avenida de América con los 3 restaurantes">
             <defs>
               <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
                 <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1" />
               </pattern>
             </defs>
-            <rect width="640" height="400" fill="url(#grid)" />
+            <rect width="660" height="430" fill="url(#grid)" />
 
-            <!-- Etiquetas de zonas -->
-            <text x="145" y="42" fill="#6b7280" font-size="12" font-weight="600" text-anchor="middle">POZUELO CENTRO / ESTACIÓN</text>
-            <text x="475" y="42" fill="#6b7280" font-size="12" font-weight="600" text-anchor="middle">EJE AVENIDA DE EUROPA</text>
-            <text x="315" y="376" fill="#6b7280" font-size="12" font-weight="600" text-anchor="middle">PARQUE EMPRESARIAL LA FINCA</text>
+            <!-- Ejes viarios principales (Castellana y M-30 Norte) -->
+            <!-- M-30 Norte (arco superior-derecha) -->
+            <path d="M 80 42 Q 360 32 595 160 L 615 390" fill="none" stroke="rgba(148, 163, 184, 0.22)" stroke-width="10" stroke-linecap="round" />
+            <text x="532" y="102" fill="#64748b" font-size="11" font-weight="700" transform="rotate(26 532 102)">M-30 NORTE / A-2</text>
 
-            <!-- Líneas de ruta desde Orange (315, 310) -->
-            <path id="path-espanola" class="svg-route" d="M 315 310 Q 225 220 155 118" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7 6" />
-            <path id="path-elia" class="svg-route" d="M 315 310 Q 370 230 415 152" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7 6" />
-            <path id="path-molinero" class="svg-route" d="M 315 310 Q 430 225 505 104" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="7 6" />
+            <!-- Paseo de la Castellana (eje vertical central-izquierda) -->
+            <line x1="230" y1="30" x2="215" y2="395" stroke="rgba(255, 255, 255, 0.14)" stroke-width="8" stroke-linecap="round" />
+            <text x="196" y="215" fill="#94a3b8" font-size="11" font-weight="700" transform="rotate(-88 196 215)">PASEO DE LA CASTELLANA</text>
 
-            <!-- Nodo Opción 1: Restaurante La Española -->
-            <g id="node-espanola" class="svg-node" data-select="espanola">
-              <circle cx="155" cy="118" r="15" fill="#3b82f6" stroke="#0f1117" stroke-width="3" />
-              <text x="155" y="123" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">1</text>
-              <rect x="42" y="64" width="188" height="34" rx="8" fill="#181c26" stroke="#3b82f6" stroke-width="1.5" />
-              <text x="136" y="85" fill="#f3f4f6" font-size="12" font-weight="700" text-anchor="middle">Restaurante La Española</text>
+            <!-- Línea 10 de Metro (conexión directa desde Colonia Jardín / La Finca) -->
+            <path d="M 75 390 L 222 255 L 228 112" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 5" opacity="0.55" />
+            <rect x="24" y="366" width="174" height="44" rx="8" fill="#1e293b" stroke="rgba(255, 121, 0, 0.5)" stroke-width="1.2" />
+            <text x="111" y="384" fill="#ff7900" font-size="10.5" font-weight="700" text-anchor="middle">Conexión La Finca (Orange)</text>
+            <text x="111" y="400" fill="#94a3b8" font-size="10" text-anchor="middle">ML2 → L10 directa / M-30 Norte</text>
+
+            <!-- Hitos de transporte público (Metro) -->
+            <!-- Intercambiador Plaza de Castilla -->
+            <g>
+              <circle cx="228" cy="112" r="9" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" />
+              <text x="244" y="109" fill="#e2e8f0" font-size="11" font-weight="700">Plaza de Castilla</text>
+              <text x="244" y="122" fill="#94a3b8" font-size="9.5">Metro L1 · L9 · L10</text>
             </g>
 
-            <!-- Nodo Opción 2: La Taberna de Elia -->
-            <g id="node-elia" class="svg-node" data-select="elia">
-              <circle cx="415" cy="152" r="15" fill="#10b981" stroke="#0f1117" stroke-width="3" />
-              <text x="415" y="157" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">2</text>
-              <rect x="438" y="135" width="168" height="34" rx="8" fill="#181c26" stroke="#10b981" stroke-width="1.5" />
-              <text x="522" y="156" fill="#f3f4f6" font-size="12" font-weight="700" text-anchor="middle">La Taberna de Elia</text>
+            <!-- Metro Santiago Bernabéu -->
+            <g>
+              <circle cx="222" cy="255" r="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+              <text x="135" y="252" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">S. Bernabéu</text>
+              <text x="135" y="265" fill="#94a3b8" font-size="9.5" text-anchor="middle">Metro L10</text>
             </g>
 
-            <!-- Nodo Opción 3: Asador Molinero -->
-            <g id="node-molinero" class="svg-node" data-select="molinero">
-              <circle cx="505" cy="104" r="15" fill="#ef4444" stroke="#0f1117" stroke-width="3" />
-              <text x="505" y="109" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">3</text>
-              <rect x="425" y="52" width="160" height="34" rx="8" fill="#181c26" stroke="#ef4444" stroke-width="1.5" />
-              <text x="505" y="73" fill="#f3f4f6" font-size="12" font-weight="700" text-anchor="middle">Asador Molinero</text>
+            <!-- Intercambiador Avenida de América -->
+            <g>
+              <circle cx="430" cy="368" r="8" fill="#0f172a" stroke="#f43f5e" stroke-width="2.5" />
+              <text x="430" y="392" fill="#e2e8f0" font-size="11" font-weight="700" text-anchor="middle">Av. de América / Prosperidad</text>
+              <text x="430" y="405" fill="#94a3b8" font-size="9.5" text-anchor="middle">Metro L4 · L6 · L7 · L9</text>
             </g>
 
-            <!-- Nodo Origen: Sede Orange (La Finca) -->
-            <g id="node-orange">
-              <circle cx="315" cy="310" r="18" fill="#ff7900" stroke="#0f1117" stroke-width="3" />
-              <!-- Estrella blanca interior -->
-              <polygon points="315,299 318.2,306 325.8,306.8 320,311.8 321.6,319.2 315,315.4 308.4,319.2 310,311.8 304.2,306.8 311.8,306" fill="#ffffff" />
-              <rect x="342" y="294" width="194" height="34" rx="8" fill="#181c26" stroke="#ff7900" stroke-width="1.5" />
-              <text x="439" y="315" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Sede Orange (La Finca)</text>
+            <!-- Líneas de enlace de acceso a cada restaurante -->
+            <path id="path-mistela" class="svg-route" d="M 222 255 L 335 230" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 4" />
+            <path id="path-molino" class="svg-route" d="M 228 112 L 138 82" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4" />
+            <path id="path-pueblogrill" class="svg-route" d="M 430 368 L 485 295" fill="none" stroke="#f43f5e" stroke-width="3" stroke-dasharray="6 4" />
+
+            <!-- NODO 1: Bar Mistela Chamartín -->
+            <g id="node-mistela" class="svg-node" data-select="mistela">
+              <circle cx="335" cy="230" r="15" fill="#38bdf8" stroke="#0f172a" stroke-width="3" />
+              <text x="335" y="235" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">1</text>
+              <rect x="255" y="176" width="176" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="343" y="193" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Bar Mistela Chamartín</text>
+              <text x="343" y="206" fill="#94a3b8" font-size="9.5" text-anchor="middle">C. Manuel de Falla, 5</text>
             </g>
 
-            <!-- Escala aproximada -->
-            <line x1="36" y1="365" x2="126" y2="365" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" />
-            <text x="81" y="355" fill="#9ca3af" font-size="11" font-weight="600" text-anchor="middle">~1 km aprox.</text>
+            <!-- NODO 2: Asador El Molino -->
+            <g id="node-molino" class="svg-node" data-select="molino">
+              <circle cx="138" cy="82" r="15" fill="#10b981" stroke="#0f172a" stroke-width="3" />
+              <text x="138" y="87" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">2</text>
+              <rect x="26" y="26" width="168" height="36" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5" />
+              <text x="110" y="43" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Asador El Molino</text>
+              <text x="110" y="56" fill="#94a3b8" font-size="9.5" text-anchor="middle">C. Conde de Serrallo, 1</text>
+            </g>
+
+            <!-- NODO 3: Pueblo Grill Asador Argentino -->
+            <g id="node-pueblogrill" class="svg-node" data-select="pueblogrill">
+              <circle cx="485" cy="295" r="15" fill="#f43f5e" stroke="#0f172a" stroke-width="3" />
+              <text x="485" y="300" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">3</text>
+              <rect x="404" y="238" width="184" height="36" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5" />
+              <text x="496" y="255" fill="#f8fafc" font-size="11.5" font-weight="700" text-anchor="middle">Pueblo Grill Asador</text>
+              <text x="496" y="268" fill="#94a3b8" font-size="9.5" text-anchor="middle">C. Luis Cabrera, 82 (Parking)</text>
+            </g>
           </svg>
         </div>
 
         <!-- Panel lateral informativo -->
         <aside class="map-panel" id="map-detail-panel" aria-live="polite">
-          <!-- Contenido inyectado dinámicamente por JS -->
+          <!-- Contenido inyectado por JS -->
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- 4. SECCIÓN EXPLORADOR DE OPCIONES Y COMPARATIVA -->
+  <!-- 4. SECCIÓN 2: EXPLORADOR DE OPCIONES Y COMPARATIVA -->
   <section id="opciones">
     <div class="container">
       <div class="section-header">
         <h2 class="section-title">Explorador de Opciones y Comparativa</h2>
         <p class="section-desc">
-          Filtra por características clave o alterna entre la vista detallada de menús y la tabla comparativa rápida.
+          Filtra por características clave o alterna entre la vista detallada en tarjetas y la tabla comparativa rápida.
         </p>
       </div>
 
@@ -947,8 +1007,8 @@
         <div class="filter-chips" role="group" aria-label="Filtrar restaurantes">
           <button type="button" class="chip active" data-filter="all">Todos</button>
           <button type="button" class="chip" data-filter="Comedor Privado">Comedor Privado</button>
+          <button type="button" class="chip" data-filter="Parking Propio">Parking Propio</button>
           <button type="button" class="chip" data-filter="Sobremesa Larga">Sobremesa Larga</button>
-          <button type="button" class="chip" data-filter="Especialidad Brasa/Asado">Especialidad Brasa/Asado</button>
         </div>
 
         <div class="view-toggle" role="group" aria-label="Cambiar tipo de vista">
@@ -959,7 +1019,7 @@
 
       <!-- Vista Detallada (Tarjetas) -->
       <div class="cards-grid" id="cards-container">
-        <!-- Renderizado dinámicamente por JS -->
+        <!-- Renderizado por JS -->
       </div>
 
       <!-- Vista Tabla Comparativa -->
@@ -968,53 +1028,59 @@
           <thead>
             <tr>
               <th>Criterio</th>
-              <th>1. Restaurante La Española</th>
-              <th>2. La Taberna de Elia</th>
-              <th>3. Asador Molinero</th>
+              <th>1. Bar Mistela Chamartín</th>
+              <th>2. Asador El Molino</th>
+              <th>3. Pueblo Grill Asador</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Ubicación y trayecto</td>
-              <td>Av. de Juan XXIII, 5<br><small>~5-7 min en coche desde La Finca</small></td>
-              <td>Vía de las Dos Castillas, 23<br><small>~5-7 min en coche desde La Finca</small></td>
-              <td>Av. de Europa, 28<br><small>~6-8 min en coche desde La Finca</small></td>
+              <td>Dirección</td>
+              <td>C. de Manuel de Falla, 5 (Chamartín)</td>
+              <td>C. del Conde de Serrallo, 1 (Tetuán / Plaza de Castilla)</td>
+              <td>C. de Luis Cabrera, 82 (Chamartín)</td>
             </tr>
             <tr>
-              <td>Rango de precio</td>
-              <td><strong>49,00 € – 55,00 €</strong> (menús cerrados publicados)</td>
-              <td><strong>40,00 €</strong> (Menú Chuleta) o <strong>hasta 55,00 €</strong> (grupo a medida)</td>
-              <td><strong>50,00 € – 55,00 €</strong> (menú tradicional a medida)</td>
+              <td>Estilo gastronómico</td>
+              <td>Cocina mediterránea creativa y tapeo moderno</td>
+              <td>Asador castellano tradicional y horno de leña</td>
+              <td>Parrilla argentina y cortes a la brasa</td>
             </tr>
             <tr>
-              <td>Horario viernes</td>
-              <td>11:00 – 02:00 h</td>
-              <td>12:00 – 01:30 h</td>
-              <td>11:00 – 00:00 h</td>
+              <td>Menú y precio</td>
+              <td><strong>55,00 € IVA incl.</strong> — Menú cerrado de grupo (alcachofa con foie y trufa, coca de berenjena a la llama, vieira con papada, principal, postre y bebida).</td>
+              <td><strong>≤ 55,00 €</strong> — Menú Molino / Maestro (entrantes al centro, carne a la brasa o pescado a elegir, postre casero y bodega).</td>
+              <td><strong>45,00 € – 55,00 €</strong> — Menú a medida (provoleta, empanadas criollas, parrillada variada de cortes argentinos, postre y bebida).</td>
             </tr>
             <tr>
-              <td>Comedor privado</td>
-              <td>Salón amplio y zona terraza/lounge</td>
-              <td>Sí (reservado privado)</td>
-              <td>Sí (comedor privado)</td>
+              <td>Transporte público</td>
+              <td>Metro Santiago Bernabéu (L10) y Colombia (L8, L9)</td>
+              <td>Intercambiador Plaza de Castilla (L1, L9, L10 directa desde Colonia Jardín) y Ventilla (L9)</td>
+              <td>Metro Prosperidad (L4) e intercambiador Avenida de América (L4, L6, L7, L9)</td>
+            </tr>
+            <tr>
+              <td>Aparcamiento</td>
+              <td>Parkings públicos en Alberto Alcocer y entorno Bernabéu (calle complicada).</td>
+              <td>Buena disponibilidad de aparcamiento en zona y parking público contiguo.</td>
+              <td><strong>Parking propio en el establecimiento</strong> (on-site parking).</td>
             </tr>
             <tr>
               <td>Puntos fuertes</td>
-              <td>Ya validado por el equipo, precios cerrados exactos y gran ambiente para sobremesa larga.</td>
-              <td>Referente en carnes maduradas a la parrilla de carbón, reservado privado y horario continuo.</td>
-              <td>Corte clásico y elegante de mesa y mantel, ambiente tranquilo y fácil aparcamiento en Av. Europa.</td>
+              <td>Menú cerrado exacto en 55 €; propuesta moderna y diferente; horario continuo los viernes (09:30 – 00:30 h) para sobremesa con copas.</td>
+              <td><strong>7 salones privados</strong> (hasta 50 personas); excelente combinación de Metro directo y fácil aparcamiento; menús ya estructurados.</td>
+              <td>Parking propio en el recinto; presupuesto holgado dentro de 55 €; salón privado disponible y buenas opciones vegetarianas.</td>
             </tr>
             <tr>
-              <td>Puntos a tener en cuenta</td>
-              <td>A veces hay problema para aparcar, pero cerca hay varios parkings públicos. En horas punta el servicio puede ir algo más lento.</td>
-              <td>En menús &gt;52 € la bodega suele ir aparte (cerrar 55 € todo incluido). Perfil muy carnívoro.</td>
-              <td>No publica menús cerrados estándar en web; requiere confirmar minuta final por correo.</td>
+              <td>A tener en cuenta</td>
+              <td>Sin comedor privado cerrado (ambiente dinámico de sala); aparcamiento en calle difícil.</td>
+              <td>Corte más clásico de mesón castellano; confirmar tarifa exacta de 2027.</td>
+              <td>Aparcamiento en calles exteriores limitado si se llena el parking propio; menú cerrado a medida.</td>
             </tr>
             <tr>
               <td>Web oficial</td>
-              <td><a href="https://restaurantelaespanola.es/nuestros-menus/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">restaurantelaespanola.es ↗</a></td>
-              <td><a href="https://www.tabernadeelia.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">tabernadeelia.com ↗</a></td>
-              <td><a href="https://www.restaurantemolinero.es/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">restaurantemolinero.es ↗</a></td>
+              <td><a href="https://barmistela.es/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">barmistela.es ↗</a></td>
+              <td><a href="https://asadorelmolino.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">asadorelmolino.com ↗</a></td>
+              <td><a href="https://pueblogrill.es/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">pueblogrill.es ↗</a></td>
             </tr>
           </tbody>
         </table>
@@ -1026,10 +1092,16 @@
   <footer>
     <div class="container">
       <p class="footer-note">
-        <strong>Recordatorio importante:</strong> Al rellenar el formulario de Microsoft Forms, no olvides indicar en la última sección cualquier <strong>alergia, intolerancia u otra necesidad alimenticia</strong> (vegetariano, vegano, sin gluten, sin alcohol, «sólo como carabineros», etc.) para que el restaurante elegido tenga todo previsto.
+        <strong>Comida de Departamento · Corporate Multibrand (Orange)</strong> — Viernes 22 de enero de 2027.<br />
+        Recuerda indicar en Microsoft Forms tu asistencia (<strong>Fijo / Dudoso</strong>), tu restaurante y menú preferido, y cualquier alergia o necesidad alimenticia.
       </p>
+      <div class="footer-actions">
+        <button type="button" class="btn-secondary" id="footer-forms-btn">
+          Instrucciones para volver al formulario ↗
+        </button>
+      </div>
       <p class="footer-sub">
-        Comida de Departamento · Viernes 22 de enero de 2027 · Pozuelo de Alarcón
+        Guía interna informativa · Madrid (Eje Chamartín / Plaza de Castilla) · Tope 55 €/persona
       </p>
     </div>
   </footer>
@@ -1040,132 +1112,124 @@
       <button type="button" class="modal-close" id="close-forms-modal" aria-label="Cerrar ventana">×</button>
       <h3 class="modal-title" id="modal-title">Listo para votar en Microsoft Forms</h3>
       <p class="modal-text">
-        Si abriste esta guía desde el enlace del formulario, simplemente <strong>vuelve a la pestaña de Microsoft Forms</strong> en tu navegador (o cierra esta pestaña) para registrar tu respuesta.
+        Si abriste esta guía desde el enlace inicial del formulario, vuelve a la pestaña de <strong>Microsoft Forms</strong> (o pulsa en cerrar esta pestaña) para registrar tu respuesta.
       </p>
       <div class="modal-checklist">
-        <strong>Qué podrás indicar en el formulario:</strong>
+        <strong>Pasos rápidos en el formulario:</strong>
         <ul>
-          <li>Tu asistencia (<strong>Fijo</strong>, <strong>Dudoso</strong> o <strong>No asisto</strong>).</li>
-          <li>Tu restaurante preferido entre las 3 opciones.</li>
-          <li>El menú que prefieres dentro de ese restaurante.</li>
-          <li>Tus alergias, intolerancias u otras necesidades alimenticias.</li>
+          <li>Indica si vienes como <strong>Fijo</strong>, <strong>Dudoso</strong> o si no puedes asistir.</li>
+          <li>Vota tu restaurante favorito entre las <strong>3 opciones de Madrid</strong>.</li>
+          <li>Selecciona la propuesta de menú que prefieres dentro de ese local.</li>
+          <li>Añade tus alergias, intolerancias u otras necesidades alimenticias.</li>
         </ul>
       </div>
-      <button type="button" class="btn-primary" id="confirm-close-modal" style="width: 100%;">
-        Entendido, volver a la guía
-      </button>
+      <div class="modal-btns">
+        <button type="button" class="btn-secondary" id="confirm-close-modal">
+          Seguir leyendo guía
+        </button>
+        <button type="button" class="btn-primary" id="try-close-tab">
+          Cerrar esta pestaña
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- ==========================================================================
-       JAVASCRIPT VANILLA (Limpio y encapsulado en DOMContentLoaded)
+       JAVASCRIPT VANILLA (Autónomo, limpio y sin dependencias externas)
        ========================================================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Datos exactos de los 3 restaurantes finalistas
       const restaurants = [
         {
-          id: 'espanola',
+          id: 'mistela',
           optionLabel: 'Opción 1',
-          name: 'Restaurante La Española',
-          color: '#3b82f6',
-          address: 'Av. de Juan XXIII, 5, 28223 Pozuelo de Alarcón',
-          timeFromOrange: '~5-7 min en coche desde La Finca',
-          schedule: '11:00 – 02:00 h',
-          priceRange: '49 € – 55 €',
-          webUrl: 'https://restaurantelaespanola.es/nuestros-menus/',
-          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Restaurante+La+Espa%C3%B1ola+Av+de+Juan+XXIII+5+Pozuelo+de+Alarcon',
-          tags: ['Sobremesa Larga', 'Especialidad Brasa/Asado'],
-          menus: [
-            {
-              title: 'Menú nº 1',
-              price: '49,00 €',
-              desc: 'Entrantes tradicionales españoles (con su clásica tortilla española) + plato principal a elegir (carne o pescado) + postre y bebida.'
-            },
-            {
-              title: 'Menú nº 2',
-              price: '55,00 €',
-              desc: 'Entrantes ampliados + corte superior de carne roja a la brasa / pescado + postre y bebida.'
-            }
-          ],
+          name: 'Bar Mistela Chamartín',
+          style: 'Cocina mediterránea creativa y tapeo moderno',
+          color: '#38bdf8',
+          address: 'C. de Manuel de Falla, 5, Chamartín (Madrid)',
+          metro: 'Metro Santiago Bernabéu (L10) y Colombia (L8, L9)',
+          parking: 'Parkings públicos en Alberto Alcocer y entorno Bernabéu (calle complicada)',
+          routeTime: '~25-30 min en Metro L10 desde Colonia Jardín / ~20-25 min en coche vía M-30 Norte',
+          schedule: 'Viernes: 09:30 – 00:30 h (continuo)',
+          priceRange: '55,00 €',
+          webUrl: 'https://barmistela.es/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bar+Mistela+Chamartin+Calle+de+Manuel+de+Falla+5+Madrid',
+          tags: ['Sobremesa Larga'],
+          menuTitle: 'Menú Cerrado de Grupo',
+          menuPrice: '55,00 € IVA incl.',
+          menuDesc: 'Platos creativos para compartir como alcachofa con foie y trufa, coca de berenjena a la llama o vieira con papada ibérica, plato principal, postre y bebida.',
           pros: [
-            'Ya conocido y validado por el departamento en ediciones anteriores.',
-            'Precios cerrados publicados que encajan al céntimo en el límite de 55 €.',
-            'Muy buen ambiente para alargar la sobremesa del viernes (abierto hasta las 02:00 h) y zona de terraza/lounge.'
+            'Menú cerrado exacto en el tope de 55 € IVA incluido.',
+            'Propuesta gastronómica moderna y diferente al formato clásico de asador.',
+            'Horario continuo los viernes de 09:30 a 00:30 h, ideal para alargar la sobremesa con copas sin moverse.'
           ],
           cons: [
-            'A veces hay problema para aparcar, pero cerca hay varios parkings públicos.',
-            'Algunos comensales señalan que, en momentos de máxima afluencia, el ritmo del servicio puede bajar ligeramente.'
+            'Sin comedor privado cerrado (ambiente dinámico de sala).',
+            'Aparcamiento en calle complicado (requiere acudir a parking público).'
           ]
         },
         {
-          id: 'elia',
+          id: 'molino',
           optionLabel: 'Opción 2',
-          name: 'Restaurante Asador La Taberna de Elia',
+          name: 'Asador El Molino',
+          style: 'Asador castellano tradicional y horno de leña',
           color: '#10b981',
-          address: 'Vía de las Dos Castillas, 23, 28224 Pozuelo de Alarcón',
-          timeFromOrange: '~5-7 min en coche desde La Finca',
-          schedule: '12:00 – 01:30 h',
-          priceRange: '40 € – 55 €',
-          webUrl: 'https://www.tabernadeelia.com/',
-          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Restaurante+Asador+La+Taberna+de+Elia+Via+de+las+Dos+Castillas+23+Pozuelo+de+Alarcon',
-          tags: ['Comedor Privado', 'Sobremesa Larga', 'Especialidad Brasa/Asado'],
-          menus: [
-            {
-              title: 'Menú Chuleta',
-              price: '40,00 €',
-              desc: 'Ensalada al centro + chuleta de vacuno a la parrilla + bebida, postre y café (holgado dentro del presupuesto).'
-            },
-            {
-              title: 'Menú Grupo a medida',
-              price: 'hasta 55,00 €',
-              desc: 'Entrantes clásicos de la casa (torreznos, steak tartar, etc.) + principal de parrilla o pescado + bodega cerrada hasta el tope de 55 €.'
-            }
-          ],
+          address: 'C. del Conde de Serrallo, 1, Tetuán / Plaza de Castilla (Madrid)',
+          metro: 'Intercambiador Plaza de Castilla (L1, L9, L10 — directa desde Colonia Jardín) y Ventilla (L9)',
+          parking: 'Buena disponibilidad de aparcamiento en la zona y parking público contiguo',
+          routeTime: '~30 min en Metro L10 directo desde Colonia Jardín / ~18-22 min en coche por M-30 Norte',
+          schedule: 'Viernes: 12:00 – 23:30 h',
+          priceRange: '≤ 55,00 €',
+          webUrl: 'https://asadorelmolino.com/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Asador+El+Molino+Calle+del+Conde+de+Serrallo+1+Madrid',
+          tags: ['Comedor Privado'],
+          menuTitle: 'Menú Molino / Menú Maestro',
+          menuPrice: '≤ 55,00 €',
+          menuDesc: 'Entrantes al centro (callos a la madrileña, morcilla de Burgos, pimientos asados con ventresca), principal a elegir entre carne a la brasa (churrasco de buey) o pescado (lubina a la bilbaína), postre casero y bodega.',
           pros: [
-            'Máxima especialidad en carnes seleccionadas y maduradas a la parrilla de carbón.',
-            'Dispone de comedor privado (reservado) y horario continuo los viernes hasta la 01:30 h.'
+            'Dispone de 7 salones privados (hasta 50 personas) para privacidad total del departamento.',
+            'Excelente combinación de Metro directo (Plaza de Castilla) y fácil aparcamiento.',
+            'Menús de grupo ya estructurados.'
           ],
           cons: [
-            'En menús de grupo superiores a 52 € la bodega suele ir aparte (requiere cerrar propuesta todo incluido en 55 €).',
-            'Perfil muy carnívoro (conviene confirmar opciones previas de pescado o vegetariano).'
+            'Corte más clásico de mesón castellano frente a opciones más modernas.',
+            'Requiere confirmar la tarifa exacta vigente para enero de 2027.'
           ]
         },
         {
-          id: 'molinero',
+          id: 'pueblogrill',
           optionLabel: 'Opción 3',
-          name: 'Asador Molinero',
-          color: '#ef4444',
-          address: 'Av. de Europa, 28, 28224 Pozuelo de Alarcón',
-          timeFromOrange: '~6-8 min en coche desde La Finca',
-          schedule: '11:00 – 00:00 h',
-          priceRange: '50 € – 55 €',
-          webUrl: 'https://www.restaurantemolinero.es/',
-          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Asador+Molinero+Av+de+Europa+28+Pozuelo+de+Alarcon',
-          tags: ['Comedor Privado', 'Especialidad Brasa/Asado'],
-          menus: [
-            {
-              title: 'Menú Asador Tradicional',
-              price: '50,00 € – 55,00 €',
-              desc: 'Entrantes al centro para compartir (salpicón de marisco, bonito en escabeche casero, callos o morro a la brasa) + segundo a elegir entre cuarto de cordero asado, carne a la brasa o pescado fresco (como rape) + postre casero, pan, bodega y café.'
-            }
-          ],
+          name: 'Pueblo Grill Asador Argentino Madrid',
+          style: 'Parrilla argentina y cortes a la brasa',
+          color: '#f43f5e',
+          address: 'C. de Luis Cabrera, 82, Chamartín (Madrid)',
+          metro: 'Metro Prosperidad (L4) e intercambiador Avenida de América (L4, L6, L7, L9)',
+          parking: 'Parking propio en el propio establecimiento (on-site parking)',
+          routeTime: '~35 min en transporte público / ~20-25 min en coche por M-30 (salida Av. de América)',
+          schedule: 'Viernes: 13:00 – 24:00 h',
+          priceRange: '45 € – 55 €',
+          webUrl: 'https://pueblogrill.es/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pueblo+Grill+Asador+Argentino+Calle+de+Luis+Cabrera+82+Madrid',
+          tags: ['Comedor Privado', 'Parking Propio'],
+          menuTitle: 'Menú de Grupo a Medida',
+          menuPrice: '45,00 € – 55,00 €',
+          menuDesc: 'Entrantes al centro (provoleta, empanadas criollas, chorizo criollo y ensaladas), parrillada variada de cortes argentinos (asado de tira, vacío, entraña, secreto ibérico, ojo de bife), postre (chocotorta o panqueques) y bebida.',
           pros: [
-            'Corte clásico y elegante de mesa y mantel, ideal para comida corporativa tranquila.',
-            'Cuenta con comedor privado y fácil acceso/aparcamiento en la zona de Avenida de Europa.'
+            'Cuenta con aparcamiento propio en el recinto (on-site parking).',
+            'Presupuesto muy holgado dentro de los 55 € (da margen para buena bodega).',
+            'Salón privado disponible y buenas opciones vegetarianas.'
           ],
           cons: [
-            'No tiene menús cerrados estándar publicados en web; requiere confirmar la minuta final por correo con el restaurante.'
+            'Aparcamiento en las calles exteriores limitado si se llena el parking propio.',
+            'El menú cerrado se confecciona a medida según presupuesto.'
           ]
         }
       ];
 
-      // Estado de la interfaz
       let selectedRoute = 'all';
       let activeFilter = 'all';
       let currentView = 'cards';
 
-      // Referencias DOM
       const routeButtons = document.querySelectorAll('.route-btn');
       const svgNodes = document.querySelectorAll('.svg-node');
       const mapDetailPanel = document.getElementById('map-detail-panel');
@@ -1177,23 +1241,22 @@
       const navOpciones = document.getElementById('nav-opciones');
       const navComparativa = document.getElementById('nav-comparativa');
 
-      // Modal
       const formsModal = document.getElementById('forms-modal');
       const openModalBtn = document.getElementById('open-forms-modal');
+      const footerFormsBtn = document.getElementById('footer-forms-btn');
       const closeModalBtn = document.getElementById('close-forms-modal');
       const confirmCloseBtn = document.getElementById('confirm-close-modal');
+      const tryCloseTabBtn = document.getElementById('try-close-tab');
 
       // --- 1. LÓGICA DEL MAPA INTERACTIVO ---
       function updateMapView(routeId) {
         selectedRoute = routeId;
 
-        // Actualizar botones activos
         routeButtons.forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.route === routeId);
         });
 
-        // Destacar rutas y nodos en el SVG
-        const ids = ['espanola', 'elia', 'molinero'];
+        const ids = ['mistela', 'molino', 'pueblogrill'];
         ids.forEach((id) => {
           const pathEl = document.getElementById(`path-${id}`);
           const nodeEl = document.getElementById(`node-${id}`);
@@ -1210,23 +1273,22 @@
           }
         });
 
-        // Actualizar panel lateral
         if (routeId === 'all') {
           mapDetailPanel.innerHTML = `
             <div>
-              <span class="panel-badge" style="background: rgba(255,121,0,0.14); color: #ff7900;">Punto de salida</span>
-              <h3 class="panel-title">Sede Orange (La Finca)</h3>
+              <span class="panel-badge" style="background: rgba(255,121,0,0.14); color: #ff7900;">Eje Madrid Norte</span>
+              <h3 class="panel-title">Conexión desde Sede Orange (La Finca)</h3>
               <p class="section-desc">
-                Los tres restaurantes finalistas se encuentran en un radio muy cómodo dentro de Pozuelo de Alarcón, a menos de 10 minutos en coche desde la oficina.
+                Los tres locales están ubicados en el eje Chamartín / Plaza de Castilla, combinando acceso directo por M-30 Norte y buenas conexiones de Metro.
               </p>
               <div class="panel-meta">
-                <div><strong>Origen:</strong> Paseo del Club Deportivo, 1 (La Finca)</div>
-                <div><strong>Trayecto medio:</strong> 5 – 8 min en coche</div>
-                <div><strong>Consejo:</strong> Pulsa sobre cualquier opción arriba o en el mapa para ver su ficha rápida y enlace a Google Maps.</div>
+                <div><strong>En transporte público:</strong> Metro Ligero ML2 hasta Colonia Jardín + <strong>Línea 10 directa</strong> a Santiago Bernabéu o Plaza de Castilla (~25-30 min).</div>
+                <div><strong>En coche:</strong> Acceso rápido por M-30 Norte / A-2 (~18-25 min fuera de hora punta).</div>
+                <div><strong>Interacción:</strong> Pulsa sobre cualquier restaurante en el mapa para ver su Metro, parking y enlace a Google Maps.</div>
               </div>
             </div>
-            <a href="https://www.google.com/maps/search/?api=1&query=Orange+Espa%C3%B1a+Paseo+del+Club+Deportivo+1+Pozuelo+de+Alarcon" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%;">
-              Ver Sede Orange en Google Maps ↗
+            <a href="https://www.google.com/maps/dir/Orange+Espa%C3%B1a,+Paseo+del+Club+Deportivo,+1,+Pozuelo+de+Alarc%C3%B3n/Plaza+de+Castilla,+Madrid/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%;">
+              Ver ruta La Finca → Plaza Castilla ↗
             </a>
           `;
         } else {
@@ -1238,8 +1300,9 @@
               <h3 class="panel-title">${rest.name}</h3>
               <p class="section-desc">${rest.address}</p>
               <div class="panel-meta">
-                <div><strong>Tiempo estimado:</strong> ${rest.timeFromOrange}</div>
-                <div><strong>Horario viernes:</strong> ${rest.schedule}</div>
+                <div><strong>Metro / Cercanías:</strong> ${rest.metro}</div>
+                <div><strong>Aparcamiento:</strong> ${rest.parking}</div>
+                <div><strong>Tiempo desde La Finca:</strong> ${rest.routeTime}</div>
                 <div><strong>Presupuesto:</strong> ${rest.priceRange}</div>
               </div>
             </div>
@@ -1280,24 +1343,32 @@
                 <span class="price-badge">${rest.priceRange}</span>
               </div>
               <h3 class="rest-name">${rest.name}</h3>
-              <p class="rest-address">${rest.address} · Viernes: ${rest.schedule}</p>
+              <div class="rest-style">${rest.style}</div>
+              <p class="rest-address">${rest.address}</p>
               <div class="rest-tags">
                 ${rest.tags.map((tag) => `<span class="mini-tag">${tag}</span>`).join('')}
+                <span class="mini-tag">${rest.schedule}</span>
               </div>
             </div>
 
             <div class="rest-card-body">
               <div>
-                <div class="block-label">Propuesta de menús</div>
-                ${rest.menus.map((m) => `
-                  <div class="menu-item">
-                    <div class="menu-title-row">
-                      <span class="menu-name">${m.title}</span>
-                      <span class="menu-price">${m.price}</span>
-                    </div>
-                    <p class="menu-desc">${m.desc}</p>
+                <div class="block-label">Menú y precio</div>
+                <div class="menu-item">
+                  <div class="menu-title-row">
+                    <span class="menu-name">${rest.menuTitle}</span>
+                    <span class="menu-price">${rest.menuPrice}</span>
                   </div>
-                `).join('')}
+                  <p class="menu-desc">${rest.menuDesc}</p>
+                </div>
+              </div>
+
+              <div>
+                <div class="block-label">Transporte y parking</div>
+                <div class="logistics-box">
+                  <div><strong>Metro:</strong> ${rest.metro}</div>
+                  <div><strong>Parking:</strong> ${rest.parking}</div>
+                </div>
               </div>
 
               <div>
@@ -1308,7 +1379,7 @@
               </div>
 
               <div>
-                <div class="block-label">A tener en cuenta</div>
+                <div class="block-label">Contras</div>
                 <ul class="list-cons">
                   ${rest.cons.map((c) => `<li>${c}</li>`).join('')}
                 </ul>
@@ -1365,8 +1436,14 @@
       }
 
       openModalBtn.addEventListener('click', openModal);
+      footerFormsBtn.addEventListener('click', openModal);
       closeModalBtn.addEventListener('click', closeModal);
       confirmCloseBtn.addEventListener('click', closeModal);
+      tryCloseTabBtn.addEventListener('click', () => {
+        window.close();
+        closeModal();
+      });
+
       formsModal.addEventListener('click', (e) => {
         if (e.target === formsModal) closeModal();
       });
