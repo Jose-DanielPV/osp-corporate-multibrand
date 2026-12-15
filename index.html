@@ -540,12 +540,49 @@
       border-radius: 6px;
     }
 
+    /* Pestañas internas de tarjeta */
+    .card-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(15, 23, 42, 0.55);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 6px;
+      gap: 4px;
+    }
+
+    .card-tab-btn {
+      padding: 8px 6px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .card-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .card-tab-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
     .rest-card-body {
-      padding: 20px 22px;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
+    }
+
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .block-label {
@@ -554,14 +591,14 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
 
     .menu-item {
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.5);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 13px;
     }
 
     .menu-title-row {
@@ -569,11 +606,13 @@
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .menu-name {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -585,22 +624,30 @@
       white-space: nowrap;
     }
 
-    .menu-desc {
-      font-size: 0.82rem;
+    .menu-courses {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.81rem;
       color: var(--text-secondary);
       line-height: 1.45;
+    }
+
+    .menu-courses strong {
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     .logistics-box {
       background: rgba(56, 189, 248, 0.06);
       border: 1px solid rgba(56, 189, 248, 0.16);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.82rem;
+      padding: 12px 14px;
+      font-size: 0.83rem;
       color: var(--text-secondary);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 8px;
     }
 
     .logistics-box strong {
@@ -611,7 +658,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
       font-size: 0.83rem;
       color: var(--text-secondary);
     }
@@ -649,7 +696,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
+      min-width: 820px;
       text-align: left;
     }
 
@@ -657,7 +704,7 @@
       padding: 16px 18px;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
     }
 
     thead th {
@@ -846,7 +893,7 @@
 
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#mapa">Mapa y Accesos</a>
-        <a href="#opciones" id="nav-opciones">Opciones</a>
+        <a href="#opciones" id="nav-opciones">Opciones y Menús</a>
         <a href="#opciones" id="nav-comparativa">Comparativa</a>
       </nav>
 
@@ -861,9 +908,9 @@
     <div class="container">
       <div class="hero-eyebrow">Guía de consulta previa a la votación</div>
       <h1>Comida de Departamento · Corporate Multibrand (Orange)</h1>
-      <div class="hero-date">Viernes 22 de enero de 2027</div>
+      <div class="hero-date">Viernes, 22 de enero de 2027 · Madrid</div>
       <p class="hero-subtitle">
-        Compara los tres restaurantes finalistas seleccionados en Madrid ciudad (eje Chamartín / Plaza de Castilla / Castellana Norte), sus conexiones de Metro, facilidades de aparcamiento y propuestas de menú antes de votar en Microsoft Forms.
+        Consulta las dos propuestas de menú cerradas (Menú A y Menú B) de cada uno de los tres restaurantes finalistas en Madrid ciudad, junto con sus conexiones de Metro, facilidades de aparcamiento y puntos fuertes antes de votar en Microsoft Forms.
       </p>
 
       <div class="hero-pills">
@@ -914,7 +961,6 @@
             </defs>
             <rect width="660" height="430" fill="url(#grid)" />
 
-            <!-- Ejes viarios principales (Castellana y M-30 Norte) -->
             <!-- M-30 Norte (arco superior-derecha) -->
             <path d="M 80 42 Q 360 32 595 160 L 615 390" fill="none" stroke="rgba(148, 163, 184, 0.22)" stroke-width="10" stroke-linecap="round" />
             <text x="532" y="102" fill="#64748b" font-size="11" font-weight="700" transform="rotate(26 532 102)">M-30 NORTE / A-2</text>
@@ -929,7 +975,6 @@
             <text x="111" y="384" fill="#ff7900" font-size="10.5" font-weight="700" text-anchor="middle">Conexión La Finca (Orange)</text>
             <text x="111" y="400" fill="#94a3b8" font-size="10" text-anchor="middle">ML2 → L10 directa / M-30 Norte</text>
 
-            <!-- Hitos de transporte público (Metro) -->
             <!-- Intercambiador Plaza de Castilla -->
             <g>
               <circle cx="228" cy="112" r="9" fill="#0f172a" stroke="#f8fafc" stroke-width="2.5" />
@@ -997,9 +1042,9 @@
   <section id="opciones">
     <div class="container">
       <div class="section-header">
-        <h2 class="section-title">Explorador de Opciones y Comparativa</h2>
+        <h2 class="section-title">Explorador de Opciones, Menús (A y B) y Comparativa</h2>
         <p class="section-desc">
-          Filtra por características clave o alterna entre la vista detallada en tarjetas y la tabla comparativa rápida.
+          Cada restaurante incluye dos opciones de menú cerradas (Menú A y Menú B) dentro del presupuesto máximo de 55 €/persona. Usa las pestañas de cada tarjeta o cambia a la tabla comparativa.
         </p>
       </div>
 
@@ -1037,50 +1082,50 @@
             <tr>
               <td>Dirección</td>
               <td>C. de Manuel de Falla, 5 (Chamartín)</td>
-              <td>C. del Conde de Serrallo, 1 (Tetuán / Plaza de Castilla)</td>
+              <td>C. del Conde de Serrallo, 1 (Tetuán)</td>
               <td>C. de Luis Cabrera, 82 (Chamartín)</td>
             </tr>
             <tr>
               <td>Estilo gastronómico</td>
               <td>Cocina mediterránea creativa y tapeo moderno</td>
-              <td>Asador castellano tradicional y horno de leña</td>
+              <td>Cocina castellana tradicional y horno de leña</td>
               <td>Parrilla argentina y cortes a la brasa</td>
             </tr>
             <tr>
-              <td>Menú y precio</td>
-              <td><strong>55,00 € IVA incl.</strong> — Menú cerrado de grupo (alcachofa con foie y trufa, coca de berenjena a la llama, vieira con papada, principal, postre y bebida).</td>
-              <td><strong>≤ 55,00 €</strong> — Menú Molino / Maestro (entrantes al centro, carne a la brasa o pescado a elegir, postre casero y bodega).</td>
-              <td><strong>45,00 € – 55,00 €</strong> — Menú a medida (provoleta, empanadas criollas, parrillada variada de cortes argentinos, postre y bebida).</td>
+              <td>Menú A (Opción base)</td>
+              <td><strong>50,00 € — Compartir Clásico Mistela:</strong> Ensaladilla, croquetas, coca de berenjena + carrillera ibérica o merluza + tarta de queso, bebida y café.</td>
+              <td><strong>49,00 € — Molino Brasa y Pescado:</strong> Morcilla, chistorra, pimientos con ventresca + churrasco a la brasa o lubina + flan casero, bodega y café.</td>
+              <td><strong>45,00 € — Parrillada Criolla:</strong> Provoleta, empanadas, chorizo criollo + parrillada variada al centro + panqueque dulce de leche, bebida y café.</td>
+            </tr>
+            <tr>
+              <td>Menú B (Opción superior)</td>
+              <td><strong>55,00 € — Degustación Grupo Mistela:</strong> Alcachofa con foie y trufa, vieira con papada, croquetas + presa ibérica o corvina + torrija, bodega y café.</td>
+              <td><strong>55,00 € — Maestro Asado Castellano:</strong> Callos, pulpo a la brasa, anchoas + cochinillo o cordero en horno de leña (o merluza) + postre, bodega y café.</td>
+              <td><strong>55,00 € — Cortes Argentinos Premium:</strong> Provoleta, empanadas, morcilla y mollejas + ojo de bife o bife de chorizo individual (300 g) + postre, bodega y café.</td>
             </tr>
             <tr>
               <td>Transporte público</td>
               <td>Metro Santiago Bernabéu (L10) y Colombia (L8, L9)</td>
-              <td>Intercambiador Plaza de Castilla (L1, L9, L10 directa desde Colonia Jardín) y Ventilla (L9)</td>
+              <td>Metro Plaza de Castilla (L1, L9, L10 directa desde Colonia Jardín) y Ventilla (L9)</td>
               <td>Metro Prosperidad (L4) e intercambiador Avenida de América (L4, L6, L7, L9)</td>
             </tr>
             <tr>
               <td>Aparcamiento</td>
               <td>Parkings públicos en Alberto Alcocer y entorno Bernabéu (calle complicada).</td>
               <td>Buena disponibilidad de aparcamiento en zona y parking público contiguo.</td>
-              <td><strong>Parking propio en el establecimiento</strong> (on-site parking).</td>
+              <td><strong>Parking propio en el recinto</strong> (on-site parking).</td>
             </tr>
             <tr>
-              <td>Puntos fuertes</td>
-              <td>Menú cerrado exacto en 55 €; propuesta moderna y diferente; horario continuo los viernes (09:30 – 00:30 h) para sobremesa con copas.</td>
-              <td><strong>7 salones privados</strong> (hasta 50 personas); excelente combinación de Metro directo y fácil aparcamiento; menús ya estructurados.</td>
-              <td>Parking propio en el recinto; presupuesto holgado dentro de 55 €; salón privado disponible y buenas opciones vegetarianas.</td>
-            </tr>
-            <tr>
-              <td>A tener en cuenta</td>
-              <td>Sin comedor privado cerrado (ambiente dinámico de sala); aparcamiento en calle difícil.</td>
-              <td>Corte más clásico de mesón castellano; confirmar tarifa exacta de 2027.</td>
-              <td>Aparcamiento en calles exteriores limitado si se llena el parking propio; menú cerrado a medida.</td>
+              <td>Pros y Contras</td>
+              <td><strong>Pros:</strong> Propuesta moderna, precios cerrados y sobremesa larga (hasta 00:30 h).<br><strong>Contras:</strong> Sin comedor privado cerrado; calle difícil para aparcar.</td>
+              <td><strong>Pros:</strong> 7 salones privados, Metro directo y fácil aparcamiento.<br><strong>Contras:</strong> Corte más clásico; confirmar tarifa vigente 2027.</td>
+              <td><strong>Pros:</strong> Parking propio, presupuesto holgado, salón privado y opciones vegetarianas.<br><strong>Contras:</strong> Calle exterior limitada si se llena su parking.</td>
             </tr>
             <tr>
               <td>Web oficial</td>
-              <td><a href="https://barmistela.es/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">barmistela.es ↗</a></td>
-              <td><a href="https://asadorelmolino.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">asadorelmolino.com ↗</a></td>
-              <td><a href="https://pueblogrill.es/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">pueblogrill.es ↗</a></td>
+              <td><a href="https://barmistela.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">barmistela.com ↗</a></td>
+              <td><a href="https://asadorelmolino.es" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">asadorelmolino.es ↗</a></td>
+              <td><a href="https://pueblogrill.es" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">pueblogrill.es ↗</a></td>
             </tr>
           </tbody>
         </table>
@@ -1092,8 +1137,8 @@
   <footer>
     <div class="container">
       <p class="footer-note">
-        <strong>Comida de Departamento · Corporate Multibrand (Orange)</strong> — Viernes 22 de enero de 2027.<br />
-        Recuerda indicar en Microsoft Forms tu asistencia (<strong>Fijo / Dudoso</strong>), tu restaurante y menú preferido, y cualquier alergia o necesidad alimenticia.
+        <strong>Comida de Departamento · Corporate Multibrand (Orange)</strong> — Viernes, 22 de enero de 2027.<br />
+        Recuerda indicar en Microsoft Forms tu asistencia (<strong>Fijo / Dudoso</strong>), tu restaurante y menú preferido (<strong>Menú A o Menú B</strong>), y cualquier alergia o necesidad alimenticia.
       </p>
       <div class="footer-actions">
         <button type="button" class="btn-secondary" id="footer-forms-btn">
@@ -1119,7 +1164,7 @@
         <ul>
           <li>Indica si vienes como <strong>Fijo</strong>, <strong>Dudoso</strong> o si no puedes asistir.</li>
           <li>Vota tu restaurante favorito entre las <strong>3 opciones de Madrid</strong>.</li>
-          <li>Selecciona la propuesta de menú que prefieres dentro de ese local.</li>
+          <li>Elige entre <strong>Menú A</strong> o <strong>Menú B</strong> dentro de ese restaurante.</li>
           <li>Añade tus alergias, intolerancias u otras necesidades alimenticias.</li>
         </ul>
       </div>
@@ -1151,15 +1196,28 @@
           parking: 'Parkings públicos en Alberto Alcocer y entorno Bernabéu (calle complicada)',
           routeTime: '~25-30 min en Metro L10 desde Colonia Jardín / ~20-25 min en coche vía M-30 Norte',
           schedule: 'Viernes: 09:30 – 00:30 h (continuo)',
-          priceRange: '55,00 €',
-          webUrl: 'https://barmistela.es/',
+          priceRange: '50 € – 55 €',
+          webUrl: 'https://barmistela.com',
           mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bar+Mistela+Chamartin+Calle+de+Manuel+de+Falla+5+Madrid',
           tags: ['Sobremesa Larga'],
-          menuTitle: 'Menú Cerrado de Grupo',
-          menuPrice: '55,00 € IVA incl.',
-          menuDesc: 'Platos creativos para compartir como alcachofa con foie y trufa, coca de berenjena a la llama o vieira con papada ibérica, plato principal, postre y bebida.',
+          menus: [
+            {
+              title: 'Menú A — «Compartir Clásico Mistela»',
+              price: '50,00 € / pers.',
+              entrantes: 'Ensaladilla rusa cremosa, croquetas caseras melosas y coca de berenjena a la llama.',
+              principal: 'Carrillera ibérica glaseada o lomo de merluza a la bilbaína.',
+              postreBebida: 'Tarta de queso cremosa, copa de vino tinto/blanco o cerveza/refresco y café.'
+            },
+            {
+              title: 'Menú B — «Degustación Grupo Mistela»',
+              price: '55,00 € / pers.',
+              entrantes: 'Alcachofa confitada con foie y trufa, vieira a la plancha con papada ibérica y croquetas de jamón.',
+              principal: 'Presa ibérica a la brasa o corvina asada con verduras de temporada.',
+              postreBebida: 'Torrija caramelizada con helado, bodega incluida durante la comida (vino D.O., cerveza o agua) y café.'
+            }
+          ],
           pros: [
-            'Menú cerrado exacto en el tope de 55 € IVA incluido.',
+            'Dos menús cerrados exactos dentro del tope (50 € y 55 € IVA incluido).',
             'Propuesta gastronómica moderna y diferente al formato clásico de asador.',
             'Horario continuo los viernes de 09:30 a 00:30 h, ideal para alargar la sobremesa con copas sin moverse.'
           ],
@@ -1172,24 +1230,37 @@
           id: 'molino',
           optionLabel: 'Opción 2',
           name: 'Asador El Molino',
-          style: 'Asador castellano tradicional y horno de leña',
+          style: 'Cocina castellana tradicional y horno de leña',
           color: '#10b981',
-          address: 'C. del Conde de Serrallo, 1, Tetuán / Plaza de Castilla (Madrid)',
-          metro: 'Intercambiador Plaza de Castilla (L1, L9, L10 — directa desde Colonia Jardín) y Ventilla (L9)',
-          parking: 'Buena disponibilidad de aparcamiento en la zona y parking público contiguo',
+          address: 'C. del Conde de Serrallo, 1, Tetuán (Madrid)',
+          metro: 'Metro Plaza de Castilla (L1, L9, L10 — directa desde Colonia Jardín) y Ventilla (L9)',
+          parking: 'Buena disponibilidad de aparcamiento en calle y parking público contiguo',
           routeTime: '~30 min en Metro L10 directo desde Colonia Jardín / ~18-22 min en coche por M-30 Norte',
           schedule: 'Viernes: 12:00 – 23:30 h',
-          priceRange: '≤ 55,00 €',
-          webUrl: 'https://asadorelmolino.com/',
+          priceRange: '49 € – 55 €',
+          webUrl: 'https://asadorelmolino.es',
           mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Asador+El+Molino+Calle+del+Conde+de+Serrallo+1+Madrid',
           tags: ['Comedor Privado'],
-          menuTitle: 'Menú Molino / Menú Maestro',
-          menuPrice: '≤ 55,00 €',
-          menuDesc: 'Entrantes al centro (callos a la madrileña, morcilla de Burgos, pimientos asados con ventresca), principal a elegir entre carne a la brasa (churrasco de buey) o pescado (lubina a la bilbaína), postre casero y bodega.',
+          menus: [
+            {
+              title: 'Menú A — «Menú Molino Brasa y Pescado»',
+              price: '49,00 € / pers.',
+              entrantes: 'Morcilla de Burgos, chistorra a la brasa, pimientos asados con ventresca y ensalada de la casa.',
+              principal: 'A elegir: churrasco de ternera a la brasa o lubina a la espalda.',
+              postreBebida: 'Flan casero, vino tinto Ribera del Duero Roble / blanco / cerveza y café.'
+            },
+            {
+              title: 'Menú B — «Menú Maestro Asado Castellano»',
+              price: '55,00 € / pers.',
+              entrantes: 'Callos a la madrileña, pulpo a la brasa con cachelos y anchoas en salazón.',
+              principal: 'A elegir: cochinillo o cordero asado en horno de leña, o merluza en salsa verde.',
+              postreBebida: 'Postre casero a elegir, vino D.O. Ribera del Duero, agua y café.'
+            }
+          ],
           pros: [
             'Dispone de 7 salones privados (hasta 50 personas) para privacidad total del departamento.',
             'Excelente combinación de Metro directo (Plaza de Castilla) y fácil aparcamiento.',
-            'Menús de grupo ya estructurados.'
+            'Contraste claro entre menú de brasa/pescado (49 €) y asado castellano (55 €).'
           ],
           cons: [
             'Corte más clásico de mesón castellano frente a opciones más modernas.',
@@ -1204,19 +1275,32 @@
           color: '#f43f5e',
           address: 'C. de Luis Cabrera, 82, Chamartín (Madrid)',
           metro: 'Metro Prosperidad (L4) e intercambiador Avenida de América (L4, L6, L7, L9)',
-          parking: 'Parking propio en el propio establecimiento (on-site parking)',
+          parking: 'Parking propio en el recinto (on-site parking)',
           routeTime: '~35 min en transporte público / ~20-25 min en coche por M-30 (salida Av. de América)',
           schedule: 'Viernes: 13:00 – 24:00 h',
           priceRange: '45 € – 55 €',
-          webUrl: 'https://pueblogrill.es/',
+          webUrl: 'https://pueblogrill.es',
           mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pueblo+Grill+Asador+Argentino+Calle+de+Luis+Cabrera+82+Madrid',
           tags: ['Comedor Privado', 'Parking Propio'],
-          menuTitle: 'Menú de Grupo a Medida',
-          menuPrice: '45,00 € – 55,00 €',
-          menuDesc: 'Entrantes al centro (provoleta, empanadas criollas, chorizo criollo y ensaladas), parrillada variada de cortes argentinos (asado de tira, vacío, entraña, secreto ibérico, ojo de bife), postre (chocotorta o panqueques) y bebida.',
+          menus: [
+            {
+              title: 'Menú A — «Parrillada Criolla»',
+              price: '45,00 € / pers.',
+              entrantes: 'Provoleta fundida al orégano, empanadas criollas de carne, chorizo criollo y ensalada especial de la casa.',
+              principal: 'Parrillada variada al centro con asado de tira, vacío, entraña y secreto ibérico con patatas y chimichurri.',
+              postreBebida: 'Panqueque de dulce de leche, bebida incluida (vino Malbec / cerveza / refrescos) y café.'
+            },
+            {
+              title: 'Menú B — «Cortes Argentinos Premium»',
+              price: '55,00 € / pers.',
+              entrantes: 'Provoleta con tomates secos, empanadas criollas, morcilla criolla y mollejas a la brasa.',
+              principal: 'Individual (300 g aprox.): ojo de bife o bife de chorizo argentino a la brasa (o alternativa vegetariana/pescado) con guarnición.',
+              postreBebida: 'Chocotorta o tiramisú casero, bodega amplia incluida durante toda la comida y café.'
+            }
+          ],
           pros: [
             'Cuenta con aparcamiento propio en el recinto (on-site parking).',
-            'Presupuesto muy holgado dentro de los 55 € (da margen para buena bodega).',
+            'Presupuesto muy holgado (desde 45 €) con opción de cortes premium hasta 55 €.',
             'Salón privado disponible y buenas opciones vegetarianas.'
           ],
           cons: [
@@ -1229,6 +1313,11 @@
       let selectedRoute = 'all';
       let activeFilter = 'all';
       let currentView = 'cards';
+      const cardTabsState = {
+        mistela: 'menus',
+        molino: 'menus',
+        pueblogrill: 'menus'
+      };
 
       const routeButtons = document.querySelectorAll('.route-btn');
       const svgNodes = document.querySelectorAll('.svg-node');
@@ -1303,7 +1392,7 @@
                 <div><strong>Metro / Cercanías:</strong> ${rest.metro}</div>
                 <div><strong>Aparcamiento:</strong> ${rest.parking}</div>
                 <div><strong>Tiempo desde La Finca:</strong> ${rest.routeTime}</div>
-                <div><strong>Presupuesto:</strong> ${rest.priceRange}</div>
+                <div><strong>Opciones de menú:</strong> Menú A y Menú B (${rest.priceRange})</div>
               </div>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -1329,73 +1418,109 @@
         });
       });
 
-      // --- 2. RENDERIZADO DE TARJETAS Y FILTROS ---
+      // --- 2. RENDERIZADO DE TARJETAS CON PESTAÑAS INTERNAS Y FILTROS ---
       function renderCards() {
         const filtered = activeFilter === 'all'
           ? restaurants
           : restaurants.filter((r) => r.tags.includes(activeFilter));
 
-        cardsContainer.innerHTML = filtered.map((rest) => `
-          <article class="rest-card">
-            <div class="rest-card-top">
-              <div class="rest-header-row">
-                <span class="option-tag" style="background: ${rest.color}22; color: ${rest.color};">${rest.optionLabel}</span>
-                <span class="price-badge">${rest.priceRange}</span>
+        cardsContainer.innerHTML = filtered.map((rest) => {
+          const currentTab = cardTabsState[rest.id] || 'menus';
+          return `
+            <article class="rest-card" data-rest-id="${rest.id}">
+              <div class="rest-card-top">
+                <div class="rest-header-row">
+                  <span class="option-tag" style="background: ${rest.color}22; color: ${rest.color};">${rest.optionLabel}</span>
+                  <span class="price-badge">${rest.priceRange}</span>
+                </div>
+                <h3 class="rest-name">${rest.name}</h3>
+                <div class="rest-style">${rest.style}</div>
+                <p class="rest-address">${rest.address}</p>
+                <div class="rest-tags">
+                  ${rest.tags.map((tag) => `<span class="mini-tag">${tag}</span>`).join('')}
+                  <span class="mini-tag">${rest.schedule}</span>
+                </div>
               </div>
-              <h3 class="rest-name">${rest.name}</h3>
-              <div class="rest-style">${rest.style}</div>
-              <p class="rest-address">${rest.address}</p>
-              <div class="rest-tags">
-                ${rest.tags.map((tag) => `<span class="mini-tag">${tag}</span>`).join('')}
-                <span class="mini-tag">${rest.schedule}</span>
-              </div>
-            </div>
 
-            <div class="rest-card-body">
-              <div>
-                <div class="block-label">Menú y precio</div>
-                <div class="menu-item">
-                  <div class="menu-title-row">
-                    <span class="menu-name">${rest.menuTitle}</span>
-                    <span class="menu-price">${rest.menuPrice}</span>
+              <!-- Pestañas internas de tarjeta -->
+              <div class="card-tabs" role="tablist" aria-label="Detalles de ${rest.name}">
+                <button type="button" class="card-tab-btn ${currentTab === 'menus' ? 'active' : ''}" data-card-tab="menus" data-rest="${rest.id}">
+                  Menús (A y B)
+                </button>
+                <button type="button" class="card-tab-btn ${currentTab === 'proscons' ? 'active' : ''}" data-card-tab="proscons" data-rest="${rest.id}">
+                  Pros y Contras
+                </button>
+                <button type="button" class="card-tab-btn ${currentTab === 'logistics' ? 'active' : ''}" data-card-tab="logistics" data-rest="${rest.id}">
+                  Acceso y Parking
+                </button>
+              </div>
+
+              <div class="rest-card-body">
+                <!-- Pestaña 1: Menús A y B -->
+                <div class="tab-panel ${currentTab === 'menus' ? '' : 'hidden'}">
+                  ${rest.menus.map((m) => `
+                    <div class="menu-item">
+                      <div class="menu-title-row">
+                        <span class="menu-name">${m.title}</span>
+                        <span class="menu-price">${m.price}</span>
+                      </div>
+                      <div class="menu-courses">
+                        <div><strong>Entrantes al centro:</strong> ${m.entrantes}</div>
+                        <div><strong>Principal:</strong> ${m.principal}</div>
+                        <div><strong>Postre y bodega:</strong> ${m.postreBebida}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Pestaña 2: Pros y Contras -->
+                <div class="tab-panel ${currentTab === 'proscons' ? '' : 'hidden'}">
+                  <div>
+                    <div class="block-label">Pros</div>
+                    <ul class="list-pros">
+                      ${rest.pros.map((p) => `<li>${p}</li>`).join('')}
+                    </ul>
                   </div>
-                  <p class="menu-desc">${rest.menuDesc}</p>
+                  <div>
+                    <div class="block-label">Contras</div>
+                    <ul class="list-cons">
+                      ${rest.cons.map((c) => `<li>${c}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Pestaña 3: Acceso y Parking -->
+                <div class="tab-panel ${currentTab === 'logistics' ? '' : 'hidden'}">
+                  <div class="logistics-box">
+                    <div><strong>Metro cercano:</strong> ${rest.metro}</div>
+                    <div><strong>Aparcamiento:</strong> ${rest.parking}</div>
+                    <div><strong>Desde La Finca:</strong> ${rest.routeTime}</div>
+                    <div><strong>Horario viernes:</strong> ${rest.schedule}</div>
+                  </div>
                 </div>
               </div>
 
-              <div>
-                <div class="block-label">Transporte y parking</div>
-                <div class="logistics-box">
-                  <div><strong>Metro:</strong> ${rest.metro}</div>
-                  <div><strong>Parking:</strong> ${rest.parking}</div>
-                </div>
+              <div class="rest-card-footer">
+                <a href="${rest.webUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                  Web oficial ↗
+                </a>
+                <a href="${rest.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  Google Maps ↗
+                </a>
               </div>
+            </article>
+          `;
+        }).join('');
 
-              <div>
-                <div class="block-label">Pros</div>
-                <ul class="list-pros">
-                  ${rest.pros.map((p) => `<li>${p}</li>`).join('')}
-                </ul>
-              </div>
-
-              <div>
-                <div class="block-label">Contras</div>
-                <ul class="list-cons">
-                  ${rest.cons.map((c) => `<li>${c}</li>`).join('')}
-                </ul>
-              </div>
-            </div>
-
-            <div class="rest-card-footer">
-              <a href="${rest.webUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                Web oficial ↗
-              </a>
-              <a href="${rest.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                Google Maps ↗
-              </a>
-            </div>
-          </article>
-        `).join('');
+        // Asignar eventos a las pestañas internas recién renderizadas
+        document.querySelectorAll('.card-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const restId = btn.dataset.rest;
+            const tabName = btn.dataset.cardTab;
+            cardTabsState[restId] = tabName;
+            renderCards();
+          });
+        });
       }
 
       function setViewMode(mode) {
