@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comida de Departamento 2027 — Guía de Opciones</title>
+  <style>
+    /* ==========================================================================
+       VARIABLES Y ESTILOS BASE (Estética corporativa oscura + acento Orange)
+       ========================================================================== */
+    :root {
+      --bg-body: #0f1117;
+      --bg-surface: #181c26;
+      --bg-surface-hover: #1f2431;
+      --bg-elevated: #222836;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --accent: #ff7900;
+      --accent-hover: #e56d00;
+      --accent-soft: rgba(255, 121, 0, 0.14);
+      --blue: #3b82f6;
+      --green: #10b981;
+      --red: #ef4444;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       BARRA DE NAVEGACIÓN FIJA
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 23, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 121, 0, 0.6);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(255, 121, 0, 0.28);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #2b3244;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* ==========================================================================
+       HERO / CABECERA
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 44px;
+      background: radial-gradient(circle at top right, rgba(255, 121, 0, 0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.08), transparent 45%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 121, 0, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       SECCIONES GENERALES
+       ========================================================================== */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       SECCIÓN MAPA INTERACTIVO (SVG INLINE)
+       ========================================================================== */
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .route-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .route-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .route-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .map-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-md);
+      background: #12151e;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .svg-route {
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+
+    .map-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .panel-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .panel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-meta strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       EXPLORADOR DE OPCIONES Y COMPARATIVA
+       ========================================================================== */
+    .explorer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Tarjetas detalladas */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .rest-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rest-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+    }
+
+    .rest-card-top {
+      padding: 22px 22px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .rest-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .option-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .rest-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .rest-address {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .rest-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .rest-card-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .block-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .menu-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .menu-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .menu-price {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .list-pros, .list-cons {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .list-pros li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .list-cons li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .rest-card-footer {
+      padding: 16px 22px;
+      background: rgba(0, 0, 0, 0.2);
+      border-top: 1px solid var(--border-subtle);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Tabla comparativa */
+    .table-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.015);
+      width: 180px;
+    }
+
+    tbody td {
+      color: var(--text-secondary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       PIE DE PÁGINA
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #0b0d12;
+      padding: 36px 0;
+      text-align: center;
+    }
+
+    .footer-note {
+      max-width: 680px;
+      margin: 0 auto 12px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-note strong {
+      color: var(--text-primary);
+    }
+
+    .footer-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       MODAL INFORMATIVO MICROSOFT FORMS
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .modal-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .modal-checklist {
+      background: rgba(255, 121, 0, 0.08);
+      border: 1px solid rgba(255, 121, 0, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .modal-checklist ul {
+      margin-top: 8px;
+      padding-left: 18px;
+      color: var(--text-secondary);
+    }
+
+    .modal-checklist li {
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .map-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 44px 0 32px;
+      }
+      section {
+        padding: 40px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. BARRA DE NAVEGACIÓN SUPERIOR FIJA -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Comida de Departamento 2027</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#mapa">Mapa</a>
+        <a href="#opciones" id="nav-opciones">Opciones</a>
+        <a href="#opciones" id="nav-comparativa">Comparativa</a>
+      </nav>
+
+      <button type="button" class="btn-primary" id="open-forms-modal">
+        Volver a Microsoft Forms ↗
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO / CABECERA -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">Guía de consulta previa a la votación</div>
+      <h1>Comida de Departamento — Viernes 22 de enero de 2027</h1>
+      <p class="hero-subtitle">
+        Consulta la ubicación respecto a La Finca, los menús propuestos, precios y puntos fuertes de los tres restaurantes finalistas en Pozuelo de Alarcón antes de emitir tu voto en Microsoft Forms.
+      </p>
+
+      <div class="hero-pills">
+        <div class="pill"><span class="pill-dot"></span> Salida: Sede Orange · La Finca</div>
+        <div class="pill"><span class="pill-dot"></span> Tope: 55 €/persona IVA incl.</div>
+        <div class="pill"><span class="pill-dot"></span> 3 restaurantes finalistas en Pozuelo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SECCIÓN MAPA INTERACTIVO (SVG INLINE) -->
+  <section id="mapa">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Mapa de Situación y Rutas desde La Finca</h2>
+        <p class="section-desc">
+          Selecciona un restaurante para destacar su ruta aproximada desde la sede de Orange (Paseo del Club Deportivo, 1) y abrir la ubicación en Google Maps.
+        </p>
+      </div>
+
+      <div class="map-controls" role="group" aria-label="Seleccionar ruta en el mapa">
+        <button type="button" class="route-btn active" data-route="all">
+          <span class="route-swatch" style="background: var(--accent);"></span>
+          Ver todas las rutas
+        </button>
+        <button type="button" class="route-btn" data-route="espanola">
+          <span class="route-swatch" style="background: var(--blue);"></span>
+          1. Restaurante La Española
+        </button>
+        <button type="button" class="route-btn" data-route="elia">
+          <span class="route-swatch" style="background: var(--green);"></span>
+          2. La Taberna de Elia
+        </button>
+        <button type="button" class="route-btn" data-route="molinero">
+          <span class="route-swatch" style="background: var(--red);"></span>
+          3. Asador Molinero
+        </button>
+      </div>
+
+      <div class="map-grid">
+        <!-- Plano SVG esquemático de Pozuelo de Alarcón -->
+        <div class="map-card">
+          <svg class="map-svg" viewBox="0 0 640 400" role="img" aria-label="Plano esquemático de Pozuelo de Alarcón con la sede de Orange y los tres restaurantes">
+            <!-- Cuadrícula sutil de fondo -->
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="1" />
+              </pattern>
+            </defs>
+            <rect width="640" height="400" fill="url(#grid)" />
+
+            <!-- Etiquetas de zonas -->
+            <text x="145" y="42" fill="#6b7280" font-size="12" font-weight="600" text-anchor="middle">POZUELO CENTRO / ESTACIÓN</text>
+            <text x="475" y="42" fill="#6b7280" font-size="12" font-weight="600" text-anchor="middle">EJE AVENIDA DE EUROPA</text>
+            <text x="315" y="376" fill="#6b7280" font-size="12" font-weight="600" text-anchor="middle">PARQUE EMPRESARIAL LA FINCA</text>
+
+            <!-- Líneas de ruta desde Orange (315, 310) -->
+            <path id="path-espanola" class="svg-route" d="M 315 310 Q 225 220 155 118" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="7 6" />
+            <path id="path-elia" class="svg-route" d="M 315 310 Q 370 230 415 152" fill="none" stroke="#10b981" stroke-width="3" stroke-dasharray="7 6" />
+            <path id="path-molinero" class="svg-route" d="M 315 310 Q 430 225 505 104" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="7 6" />
+
+            <!-- Nodo Opción 1: Restaurante La Española -->
+            <g id="node-espanola" class="svg-node" data-select="espanola">
+              <circle cx="155" cy="118" r="15" fill="#3b82f6" stroke="#0f1117" stroke-width="3" />
+              <text x="155" y="123" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">1</text>
+              <rect x="42" y="64" width="188" height="34" rx="8" fill="#181c26" stroke="#3b82f6" stroke-width="1.5" />
+              <text x="136" y="85" fill="#f3f4f6" font-size="12" font-weight="700" text-anchor="middle">Restaurante La Española</text>
+            </g>
+
+            <!-- Nodo Opción 2: La Taberna de Elia -->
+            <g id="node-elia" class="svg-node" data-select="elia">
+              <circle cx="415" cy="152" r="15" fill="#10b981" stroke="#0f1117" stroke-width="3" />
+              <text x="415" y="157" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">2</text>
+              <rect x="438" y="135" width="168" height="34" rx="8" fill="#181c26" stroke="#10b981" stroke-width="1.5" />
+              <text x="522" y="156" fill="#f3f4f6" font-size="12" font-weight="700" text-anchor="middle">La Taberna de Elia</text>
+            </g>
+
+            <!-- Nodo Opción 3: Asador Molinero -->
+            <g id="node-molinero" class="svg-node" data-select="molinero">
+              <circle cx="505" cy="104" r="15" fill="#ef4444" stroke="#0f1117" stroke-width="3" />
+              <text x="505" y="109" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">3</text>
+              <rect x="425" y="52" width="160" height="34" rx="8" fill="#181c26" stroke="#ef4444" stroke-width="1.5" />
+              <text x="505" y="73" fill="#f3f4f6" font-size="12" font-weight="700" text-anchor="middle">Asador Molinero</text>
+            </g>
+
+            <!-- Nodo Origen: Sede Orange (La Finca) -->
+            <g id="node-orange">
+              <circle cx="315" cy="310" r="18" fill="#ff7900" stroke="#0f1117" stroke-width="3" />
+              <!-- Estrella blanca interior -->
+              <polygon points="315,299 318.2,306 325.8,306.8 320,311.8 321.6,319.2 315,315.4 308.4,319.2 310,311.8 304.2,306.8 311.8,306" fill="#ffffff" />
+              <rect x="342" y="294" width="194" height="34" rx="8" fill="#181c26" stroke="#ff7900" stroke-width="1.5" />
+              <text x="439" y="315" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Sede Orange (La Finca)</text>
+            </g>
+
+            <!-- Escala aproximada -->
+            <line x1="36" y1="365" x2="126" y2="365" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" />
+            <text x="81" y="355" fill="#9ca3af" font-size="11" font-weight="600" text-anchor="middle">~1 km aprox.</text>
+          </svg>
+        </div>
+
+        <!-- Panel lateral informativo -->
+        <aside class="map-panel" id="map-detail-panel" aria-live="polite">
+          <!-- Contenido inyectado dinámicamente por JS -->
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECCIÓN EXPLORADOR DE OPCIONES Y COMPARATIVA -->
+  <section id="opciones">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Explorador de Opciones y Comparativa</h2>
+        <p class="section-desc">
+          Filtra por características clave o alterna entre la vista detallada de menús y la tabla comparativa rápida.
+        </p>
+      </div>
+
+      <div class="explorer-toolbar">
+        <div class="filter-chips" role="group" aria-label="Filtrar restaurantes">
+          <button type="button" class="chip active" data-filter="all">Todos</button>
+          <button type="button" class="chip" data-filter="Comedor Privado">Comedor Privado</button>
+          <button type="button" class="chip" data-filter="Sobremesa Larga">Sobremesa Larga</button>
+          <button type="button" class="chip" data-filter="Especialidad Brasa/Asado">Especialidad Brasa/Asado</button>
+        </div>
+
+        <div class="view-toggle" role="group" aria-label="Cambiar tipo de vista">
+          <button type="button" class="toggle-btn active" id="btn-view-cards">Vista Detallada</button>
+          <button type="button" class="toggle-btn" id="btn-view-table">Tabla Comparativa</button>
+        </div>
+      </div>
+
+      <!-- Vista Detallada (Tarjetas) -->
+      <div class="cards-grid" id="cards-container">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+
+      <!-- Vista Tabla Comparativa -->
+      <div class="table-wrapper hidden" id="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th>1. Restaurante La Española</th>
+              <th>2. La Taberna de Elia</th>
+              <th>3. Asador Molinero</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ubicación y trayecto</td>
+              <td>Av. de Juan XXIII, 5<br><small>~5-7 min en coche desde La Finca</small></td>
+              <td>Vía de las Dos Castillas, 23<br><small>~5-7 min en coche desde La Finca</small></td>
+              <td>Av. de Europa, 28<br><small>~6-8 min en coche desde La Finca</small></td>
+            </tr>
+            <tr>
+              <td>Rango de precio</td>
+              <td><strong>49,00 € – 55,00 €</strong> (menús cerrados publicados)</td>
+              <td><strong>40,00 €</strong> (Menú Chuleta) o <strong>hasta 55,00 €</strong> (grupo a medida)</td>
+              <td><strong>50,00 € – 55,00 €</strong> (menú tradicional a medida)</td>
+            </tr>
+            <tr>
+              <td>Horario viernes</td>
+              <td>11:00 – 02:00 h</td>
+              <td>12:00 – 01:30 h</td>
+              <td>11:00 – 00:00 h</td>
+            </tr>
+            <tr>
+              <td>Comedor privado</td>
+              <td>Salón amplio y zona terraza/lounge</td>
+              <td>Sí (reservado privado)</td>
+              <td>Sí (comedor privado)</td>
+            </tr>
+            <tr>
+              <td>Puntos fuertes</td>
+              <td>Ya validado por el equipo, precios cerrados exactos y gran ambiente para sobremesa larga.</td>
+              <td>Referente en carnes maduradas a la parrilla de carbón, reservado privado y horario continuo.</td>
+              <td>Corte clásico y elegante de mesa y mantel, ambiente tranquilo y fácil aparcamiento en Av. Europa.</td>
+            </tr>
+            <tr>
+              <td>Puntos a tener en cuenta</td>
+              <td>A veces hay problema para aparcar, pero cerca hay varios parkings públicos. En horas punta el servicio puede ir algo más lento.</td>
+              <td>En menús &gt;52 € la bodega suele ir aparte (cerrar 55 € todo incluido). Perfil muy carnívoro.</td>
+              <td>No publica menús cerrados estándar en web; requiere confirmar minuta final por correo.</td>
+            </tr>
+            <tr>
+              <td>Web oficial</td>
+              <td><a href="https://restaurantelaespanola.es/nuestros-menus/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">restaurantelaespanola.es ↗</a></td>
+              <td><a href="https://www.tabernadeelia.com/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">tabernadeelia.com ↗</a></td>
+              <td><a href="https://www.restaurantemolinero.es/" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">restaurantemolinero.es ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <p class="footer-note">
+        <strong>Recordatorio importante:</strong> Al rellenar el formulario de Microsoft Forms, no olvides indicar en la última sección cualquier <strong>alergia, intolerancia u otra necesidad alimenticia</strong> (vegetariano, vegano, sin gluten, sin alcohol, «sólo como carabineros», etc.) para que el restaurante elegido tenga todo previsto.
+      </p>
+      <p class="footer-sub">
+        Comida de Departamento · Viernes 22 de enero de 2027 · Pozuelo de Alarcón
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL INFORMATIVO VOLVER A MICROSOFT FORMS -->
+  <div class="modal-backdrop" id="forms-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="close-forms-modal" aria-label="Cerrar ventana">×</button>
+      <h3 class="modal-title" id="modal-title">Listo para votar en Microsoft Forms</h3>
+      <p class="modal-text">
+        Si abriste esta guía desde el enlace del formulario, simplemente <strong>vuelve a la pestaña de Microsoft Forms</strong> en tu navegador (o cierra esta pestaña) para registrar tu respuesta.
+      </p>
+      <div class="modal-checklist">
+        <strong>Qué podrás indicar en el formulario:</strong>
+        <ul>
+          <li>Tu asistencia (<strong>Fijo</strong>, <strong>Dudoso</strong> o <strong>No asisto</strong>).</li>
+          <li>Tu restaurante preferido entre las 3 opciones.</li>
+          <li>El menú que prefieres dentro de ese restaurante.</li>
+          <li>Tus alergias, intolerancias u otras necesidades alimenticias.</li>
+        </ul>
+      </div>
+      <button type="button" class="btn-primary" id="confirm-close-modal" style="width: 100%;">
+        Entendido, volver a la guía
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT VANILLA (Limpio y encapsulado en DOMContentLoaded)
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Datos exactos de los 3 restaurantes finalistas
+      const restaurants = [
+        {
+          id: 'espanola',
+          optionLabel: 'Opción 1',
+          name: 'Restaurante La Española',
+          color: '#3b82f6',
+          address: 'Av. de Juan XXIII, 5, 28223 Pozuelo de Alarcón',
+          timeFromOrange: '~5-7 min en coche desde La Finca',
+          schedule: '11:00 – 02:00 h',
+          priceRange: '49 € – 55 €',
+          webUrl: 'https://restaurantelaespanola.es/nuestros-menus/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Restaurante+La+Espa%C3%B1ola+Av+de+Juan+XXIII+5+Pozuelo+de+Alarcon',
+          tags: ['Sobremesa Larga', 'Especialidad Brasa/Asado'],
+          menus: [
+            {
+              title: 'Menú nº 1',
+              price: '49,00 €',
+              desc: 'Entrantes tradicionales españoles (con su clásica tortilla española) + plato principal a elegir (carne o pescado) + postre y bebida.'
+            },
+            {
+              title: 'Menú nº 2',
+              price: '55,00 €',
+              desc: 'Entrantes ampliados + corte superior de carne roja a la brasa / pescado + postre y bebida.'
+            }
+          ],
+          pros: [
+            'Ya conocido y validado por el departamento en ediciones anteriores.',
+            'Precios cerrados publicados que encajan al céntimo en el límite de 55 €.',
+            'Muy buen ambiente para alargar la sobremesa del viernes (abierto hasta las 02:00 h) y zona de terraza/lounge.'
+          ],
+          cons: [
+            'A veces hay problema para aparcar, pero cerca hay varios parkings públicos.',
+            'Algunos comensales señalan que, en momentos de máxima afluencia, el ritmo del servicio puede bajar ligeramente.'
+          ]
+        },
+        {
+          id: 'elia',
+          optionLabel: 'Opción 2',
+          name: 'Restaurante Asador La Taberna de Elia',
+          color: '#10b981',
+          address: 'Vía de las Dos Castillas, 23, 28224 Pozuelo de Alarcón',
+          timeFromOrange: '~5-7 min en coche desde La Finca',
+          schedule: '12:00 – 01:30 h',
+          priceRange: '40 € – 55 €',
+          webUrl: 'https://www.tabernadeelia.com/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Restaurante+Asador+La+Taberna+de+Elia+Via+de+las+Dos+Castillas+23+Pozuelo+de+Alarcon',
+          tags: ['Comedor Privado', 'Sobremesa Larga', 'Especialidad Brasa/Asado'],
+          menus: [
+            {
+              title: 'Menú Chuleta',
+              price: '40,00 €',
+              desc: 'Ensalada al centro + chuleta de vacuno a la parrilla + bebida, postre y café (holgado dentro del presupuesto).'
+            },
+            {
+              title: 'Menú Grupo a medida',
+              price: 'hasta 55,00 €',
+              desc: 'Entrantes clásicos de la casa (torreznos, steak tartar, etc.) + principal de parrilla o pescado + bodega cerrada hasta el tope de 55 €.'
+            }
+          ],
+          pros: [
+            'Máxima especialidad en carnes seleccionadas y maduradas a la parrilla de carbón.',
+            'Dispone de comedor privado (reservado) y horario continuo los viernes hasta la 01:30 h.'
+          ],
+          cons: [
+            'En menús de grupo superiores a 52 € la bodega suele ir aparte (requiere cerrar propuesta todo incluido en 55 €).',
+            'Perfil muy carnívoro (conviene confirmar opciones previas de pescado o vegetariano).'
+          ]
+        },
+        {
+          id: 'molinero',
+          optionLabel: 'Opción 3',
+          name: 'Asador Molinero',
+          color: '#ef4444',
+          address: 'Av. de Europa, 28, 28224 Pozuelo de Alarcón',
+          timeFromOrange: '~6-8 min en coche desde La Finca',
+          schedule: '11:00 – 00:00 h',
+          priceRange: '50 € – 55 €',
+          webUrl: 'https://www.restaurantemolinero.es/',
+          mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Asador+Molinero+Av+de+Europa+28+Pozuelo+de+Alarcon',
+          tags: ['Comedor Privado', 'Especialidad Brasa/Asado'],
+          menus: [
+            {
+              title: 'Menú Asador Tradicional',
+              price: '50,00 € – 55,00 €',
+              desc: 'Entrantes al centro para compartir (salpicón de marisco, bonito en escabeche casero, callos o morro a la brasa) + segundo a elegir entre cuarto de cordero asado, carne a la brasa o pescado fresco (como rape) + postre casero, pan, bodega y café.'
+            }
+          ],
+          pros: [
+            'Corte clásico y elegante de mesa y mantel, ideal para comida corporativa tranquila.',
+            'Cuenta con comedor privado y fácil acceso/aparcamiento en la zona de Avenida de Europa.'
+          ],
+          cons: [
+            'No tiene menús cerrados estándar publicados en web; requiere confirmar la minuta final por correo con el restaurante.'
+          ]
+        }
+      ];
+
+      // Estado de la interfaz
+      let selectedRoute = 'all';
+      let activeFilter = 'all';
+      let currentView = 'cards';
+
+      // Referencias DOM
+      const routeButtons = document.querySelectorAll('.route-btn');
+      const svgNodes = document.querySelectorAll('.svg-node');
+      const mapDetailPanel = document.getElementById('map-detail-panel');
+      const filterChips = document.querySelectorAll('.chip');
+      const btnViewCards = document.getElementById('btn-view-cards');
+      const btnViewTable = document.getElementById('btn-view-table');
+      const cardsContainer = document.getElementById('cards-container');
+      const tableContainer = document.getElementById('table-container');
+      const navOpciones = document.getElementById('nav-opciones');
+      const navComparativa = document.getElementById('nav-comparativa');
+
+      // Modal
+      const formsModal = document.getElementById('forms-modal');
+      const openModalBtn = document.getElementById('open-forms-modal');
+      const closeModalBtn = document.getElementById('close-forms-modal');
+      const confirmCloseBtn = document.getElementById('confirm-close-modal');
+
+      // --- 1. LÓGICA DEL MAPA INTERACTIVO ---
+      function updateMapView(routeId) {
+        selectedRoute = routeId;
+
+        // Actualizar botones activos
+        routeButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.route === routeId);
+        });
+
+        // Destacar rutas y nodos en el SVG
+        const ids = ['espanola', 'elia', 'molinero'];
+        ids.forEach((id) => {
+          const pathEl = document.getElementById(`path-${id}`);
+          const nodeEl = document.getElementById(`node-${id}`);
+          if (!pathEl || !nodeEl) return;
+
+          if (routeId === 'all' || routeId === id) {
+            pathEl.style.opacity = '1';
+            pathEl.style.strokeWidth = routeId === id ? '4.5' : '3';
+            nodeEl.style.opacity = '1';
+          } else {
+            pathEl.style.opacity = '0.2';
+            pathEl.style.strokeWidth = '2';
+            nodeEl.style.opacity = '0.35';
+          }
+        });
+
+        // Actualizar panel lateral
+        if (routeId === 'all') {
+          mapDetailPanel.innerHTML = `
+            <div>
+              <span class="panel-badge" style="background: rgba(255,121,0,0.14); color: #ff7900;">Punto de salida</span>
+              <h3 class="panel-title">Sede Orange (La Finca)</h3>
+              <p class="section-desc">
+                Los tres restaurantes finalistas se encuentran en un radio muy cómodo dentro de Pozuelo de Alarcón, a menos de 10 minutos en coche desde la oficina.
+              </p>
+              <div class="panel-meta">
+                <div><strong>Origen:</strong> Paseo del Club Deportivo, 1 (La Finca)</div>
+                <div><strong>Trayecto medio:</strong> 5 – 8 min en coche</div>
+                <div><strong>Consejo:</strong> Pulsa sobre cualquier opción arriba o en el mapa para ver su ficha rápida y enlace a Google Maps.</div>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=Orange+Espa%C3%B1a+Paseo+del+Club+Deportivo+1+Pozuelo+de+Alarcon" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="width: 100%;">
+              Ver Sede Orange en Google Maps ↗
+            </a>
+          `;
+        } else {
+          const rest = restaurants.find((r) => r.id === routeId);
+          if (!rest) return;
+          mapDetailPanel.innerHTML = `
+            <div>
+              <span class="panel-badge" style="background: ${rest.color}22; color: ${rest.color};">${rest.optionLabel}</span>
+              <h3 class="panel-title">${rest.name}</h3>
+              <p class="section-desc">${rest.address}</p>
+              <div class="panel-meta">
+                <div><strong>Tiempo estimado:</strong> ${rest.timeFromOrange}</div>
+                <div><strong>Horario viernes:</strong> ${rest.schedule}</div>
+                <div><strong>Presupuesto:</strong> ${rest.priceRange}</div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <a href="${rest.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Google Maps ↗
+              </a>
+              <a href="${rest.webUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Web oficial ↗
+              </a>
+            </div>
+          `;
+        }
+      }
+
+      routeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => updateMapView(btn.dataset.route));
+      });
+
+      svgNodes.forEach((node) => {
+        node.addEventListener('click', () => {
+          const targetId = node.dataset.select;
+          updateMapView(selectedRoute === targetId ? 'all' : targetId);
+        });
+      });
+
+      // --- 2. RENDERIZADO DE TARJETAS Y FILTROS ---
+      function renderCards() {
+        const filtered = activeFilter === 'all'
+          ? restaurants
+          : restaurants.filter((r) => r.tags.includes(activeFilter));
+
+        cardsContainer.innerHTML = filtered.map((rest) => `
+          <article class="rest-card">
+            <div class="rest-card-top">
+              <div class="rest-header-row">
+                <span class="option-tag" style="background: ${rest.color}22; color: ${rest.color};">${rest.optionLabel}</span>
+                <span class="price-badge">${rest.priceRange}</span>
+              </div>
+              <h3 class="rest-name">${rest.name}</h3>
+              <p class="rest-address">${rest.address} · Viernes: ${rest.schedule}</p>
+              <div class="rest-tags">
+                ${rest.tags.map((tag) => `<span class="mini-tag">${tag}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="rest-card-body">
+              <div>
+                <div class="block-label">Propuesta de menús</div>
+                ${rest.menus.map((m) => `
+                  <div class="menu-item">
+                    <div class="menu-title-row">
+                      <span class="menu-name">${m.title}</span>
+                      <span class="menu-price">${m.price}</span>
+                    </div>
+                    <p class="menu-desc">${m.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div>
+                <div class="block-label">Pros</div>
+                <ul class="list-pros">
+                  ${rest.pros.map((p) => `<li>${p}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div>
+                <div class="block-label">A tener en cuenta</div>
+                <ul class="list-cons">
+                  ${rest.cons.map((c) => `<li>${c}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="rest-card-footer">
+              <a href="${rest.webUrl}" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Web oficial ↗
+              </a>
+              <a href="${rest.mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Google Maps ↗
+              </a>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function setViewMode(mode) {
+        currentView = mode;
+        const isCards = mode === 'cards';
+        btnViewCards.classList.toggle('active', isCards);
+        btnViewTable.classList.toggle('active', !isCards);
+        cardsContainer.classList.toggle('hidden', !isCards);
+        tableContainer.classList.toggle('hidden', isCards);
+      }
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          filterChips.forEach((c) => c.classList.toggle('active', c === chip));
+          if (currentView !== 'cards') setViewMode('cards');
+          renderCards();
+        });
+      });
+
+      btnViewCards.addEventListener('click', () => setViewMode('cards'));
+      btnViewTable.addEventListener('click', () => setViewMode('table'));
+
+      if (navOpciones) {
+        navOpciones.addEventListener('click', () => setViewMode('cards'));
+      }
+      if (navComparativa) {
+        navComparativa.addEventListener('click', () => setViewMode('table'));
+      }
+
+      // --- 3. MODAL DE REGRESO A MICROSOFT FORMS ---
+      function openModal() {
+        formsModal.classList.add('open');
+      }
+
+      function closeModal() {
+        formsModal.classList.remove('open');
+      }
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      confirmCloseBtn.addEventListener('click', closeModal);
+      formsModal.addEventListener('click', (e) => {
+        if (e.target === formsModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && formsModal.classList.contains('open')) closeModal();
+      });
+
+      // Inicialización
+      updateMapView('all');
+      renderCards();
+    });
+  </script>
+</body>
+</html>
